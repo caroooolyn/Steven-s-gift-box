@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>Steven's 卡寶小禮 💘</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background: linear-gradient(#ffe6f0, #fff);
+      text-align: center;
+      padding: 40px;
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ff6699;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff3366;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h2>Hello Steven Pan! 💖</h2>
+    <p>你離卡寶小禮只差一點點！</p>
+    <p>請你輸入你所解出的卡片代碼</p>
+    <p>(⭐是英文小寫喔⭐)</p>
+    <input type="text" id="codeInput" placeholder="輸入代碼">
+    <br>
+    <button onclick="checkCode()">確認</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h2>🎉 恭喜你！</h2>
+    <p>代碼輸入正確</p>
+    <button onclick="goToPage(4)">下一步</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <h2>登登！😝</h2>
+    <p>答錯了！請再檢查一次！</p>
+    <button onclick="goToPage(1)">再試一次</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <p>在公布禮物之前…</p>
+    <p>偷偷說！你知道剛剛那組代碼代表什麼嗎？</p>
+    <button onclick="goToPage(5)">好想知道</button>
+  </div>
+
+  <!-- Page 5 -->
+  <div class="page" id="page5">
+    <p>Eeuwige liefde其實這是荷蘭文的：</p>
+    <h3>「永恆的愛！」💗</h3>
+    <p>因為我會一直愛你耶！</p>
+    <button onclick="goToPage(6)">開心</button>
+  </div>
+
+  <!-- Page 6 -->
+  <div class="page" id="page6">
+    <h2>🎁 Congrats!再次恭喜你輸入正確！</h2>
+    <p>請跟卡卡領取卡寶小禮 💝</p>
+  </div>
+
+  <script>
+    const correctCode = "eeuwige liefde"; // 
+
+    function goToPage(pageNumber) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${pageNumber}`).classList.add('active');
+    }
+
+    function checkCode() {
+      const input = document.getElementById("codeInput").value.trim();
+      if (input === correctCode) {
+        goToPage(2);
+      } else {
+        goToPage(3);
+      }
+    }
+  </script>
+
+</body>
+</html>
